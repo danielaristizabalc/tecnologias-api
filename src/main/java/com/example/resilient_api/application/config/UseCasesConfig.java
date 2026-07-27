@@ -3,11 +3,15 @@ package com.example.resilient_api.application.config;
 import com.example.resilient_api.domain.spi.EmailValidatorGateway;
 import com.example.resilient_api.domain.spi.UserPersistencePort;
 import com.example.resilient_api.domain.spi.TechnologyPersistencePort;
+import com.example.resilient_api.domain.spi.TechnologyQueryPort;
 import com.example.resilient_api.domain.api.TechnologyServicePort;
+import com.example.resilient_api.domain.api.TechnologyValidationServicePort;
 import com.example.resilient_api.domain.usecase.UserUseCase;
 import com.example.resilient_api.domain.usecase.TechnologyUseCase;
+import com.example.resilient_api.domain.usecase.TechnologyValidationUseCase;
 import com.example.resilient_api.domain.api.UserServicePort;
 import com.example.resilient_api.infrastructure.adapters.persistenceadapter.UserPersistenceAdapter;
+import com.example.resilient_api.infrastructure.adapters.persistenceadapter.TechnologyQueryAdapter;
 import com.example.resilient_api.infrastructure.adapters.persistenceadapter.TechnologyPersistenceAdapter;
 import com.example.resilient_api.infrastructure.adapters.persistenceadapter.mapper.UserEntityMapper;
 import com.example.resilient_api.infrastructure.adapters.persistenceadapter.mapper.TechnologyEntityMapper;
@@ -43,5 +47,15 @@ public class UseCasesConfig {
         @Bean
         public TechnologyServicePort technologyServicePort(TechnologyPersistencePort technologyPersistencePort) {
                 return new TechnologyUseCase(technologyPersistencePort);
+        }
+
+        @Bean
+        public TechnologyQueryPort technologyQueryPort() {
+                return new TechnologyQueryAdapter(technologyRepository);
+        }
+
+        @Bean
+        public TechnologyValidationServicePort technologyValidationServicePort(TechnologyQueryPort technologyQueryPort) {
+                return new TechnologyValidationUseCase(technologyQueryPort);
         }
 }
