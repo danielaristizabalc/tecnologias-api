@@ -15,6 +15,12 @@ public enum TechnicalMessage {
     INVALID_MESSAGE_ID("404", "Invalid Message ID, please verify", "messageId"),
     UNSUPPORTED_OPERATION("501", "Method not supported, please try again", ""),
     USER_CREATED("201", "User created successfully", ""),
+    TECHNOLOGY_CREATED("201", "Technology created successfully", ""),
+    TECHNOLOGY_ALREADY_EXISTS("400", "La tecnologia ya está registrada.", ""),
+    TECHNOLOGY_NAME_REQUIRED("400", "El nombre de la tecnologia es obligatorio.", "name"),
+    TECHNOLOGY_DESCRIPTION_REQUIRED("400", "La descripcion de la tecnologia es obligatoria.", "description"),
+    TECHNOLOGY_NAME_MAX_LENGTH("400", "El nombre de la tecnologia no puede superar 50 caracteres.", "name"),
+    TECHNOLOGY_DESCRIPTION_MAX_LENGTH("400", "La descripcion de la tecnologia no puede superar 90 caracteres.", "description"),
     ADAPTER_RESPONSE_NOT_FOUND("404-0", "invalid email, please verify", ""),
     USER_ALREADY_EXISTS("400","El usuario ya está registrado." ,"" );
 
