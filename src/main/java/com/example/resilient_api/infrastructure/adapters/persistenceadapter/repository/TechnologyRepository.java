@@ -11,6 +11,6 @@ import java.util.List;
 public interface TechnologyRepository extends ReactiveCrudRepository<TechnologyEntity, Long> {
     Mono<TechnologyEntity> findByName(String name);
 
-    @Query("SELECT id FROM technologies WHERE id IN (:technologyIds)")
-    Flux<Long> findExistingIds(List<Long> technologyIds);
+    @Query("SELECT id, name, description FROM technologies WHERE id IN (:technologyIds)")
+    Flux<TechnologyEntity> findExistingTechnologies(List<Long> technologyIds);
 }

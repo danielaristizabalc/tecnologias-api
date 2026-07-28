@@ -30,7 +30,8 @@ public class TechnologyValidationHandlerImpl {
         return request.bodyToMono(TechnologyValidationDTO.class)
                 .map(technologyValidationMapper::toTechnologyIds)
                 .flatMap(technologyValidationServicePort::validateTechnologies)
-                .flatMap(existingIds -> ServerResponse.status(HttpStatus.OK).bodyValue(existingIds))
+            .map(technologyValidationMapper::toResponseDTOList)
+            .flatMap(existingTechnologies -> ServerResponse.status(HttpStatus.OK).bodyValue(existingTechnologies))
             .onErrorResume(BusinessException.class, ex -> buildErrorResponse(
                 HttpStatus.BAD_REQUEST,
                 TechnicalMessage.TECHNOLOGY_IDS_REQUIRED,
