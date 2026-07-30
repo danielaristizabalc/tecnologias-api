@@ -12,7 +12,7 @@ import com.example.resilient_api.domain.usecase.TechnologyValidationUseCase;
 import com.example.resilient_api.domain.api.UserServicePort;
 import com.example.resilient_api.infrastructure.adapters.persistenceadapter.UserPersistenceAdapter;
 import com.example.resilient_api.infrastructure.adapters.persistenceadapter.TechnologyQueryAdapter;
-import com.example.resilient_api.infrastructure.adapters.persistenceadapter.TechnologyPersistenceAdapter;
+import com.example.resilient_api.infrastructure.adapters.persistenceadapter.SaveTechnologyAdapter;
 import com.example.resilient_api.infrastructure.adapters.persistenceadapter.mapper.UserEntityMapper;
 import com.example.resilient_api.infrastructure.adapters.persistenceadapter.mapper.TechnologyEntityMapper;
 import com.example.resilient_api.infrastructure.adapters.persistenceadapter.repository.UserRepository;
@@ -41,7 +41,7 @@ public class UseCasesConfig {
 
         @Bean
         public TechnologyPersistencePort technologyPersistencePort() {
-                return new TechnologyPersistenceAdapter(technologyRepository, technologyEntityMapper);
+                return new SaveTechnologyAdapter(technologyRepository, technologyEntityMapper);
         }
 
         @Bean

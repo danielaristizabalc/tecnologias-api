@@ -8,7 +8,7 @@ import lombok.AllArgsConstructor;
 import reactor.core.publisher.Mono;
 
 @AllArgsConstructor
-public class TechnologyPersistenceAdapter implements TechnologyPersistencePort {
+public class SaveTechnologyAdapter implements TechnologyPersistencePort {
     private final TechnologyRepository technologyRepository;
     private final TechnologyEntityMapper technologyEntityMapper;
 
