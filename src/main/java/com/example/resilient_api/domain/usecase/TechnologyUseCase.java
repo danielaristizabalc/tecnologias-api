@@ -21,7 +21,7 @@ public class TechnologyUseCase implements TechnologyServicePort {
     @Override
     public Mono<Technology> registerTechnology(Technology technology) {
         return validateTechnology(technology)
-                .then(technologyPersistencePort.existByName(technology.name()))
+            .then(Mono.defer(() -> technologyPersistencePort.existByName(technology.name())))
                 .flatMap(exists -> exists
                         ? Mono.error(new BusinessException(TechnicalMessage.TECHNOLOGY_ALREADY_EXISTS))
                         : technologyPersistencePort.save(technology));
