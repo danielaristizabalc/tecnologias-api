@@ -7,6 +7,8 @@ import lombok.Data;
 @Builder(toBuilder = true)
 public class TechnologyDTO {
     private Long id;
+
     private String name;
+
     private String description;
 }
