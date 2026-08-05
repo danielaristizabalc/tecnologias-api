@@ -1,11 +1,13 @@
 package com.example.resilient_api.application.config;
 
+import com.example.resilient_api.domain.api.TechnologyEliminationPort;
 import com.example.resilient_api.domain.spi.EmailValidatorGateway;
 import com.example.resilient_api.domain.spi.UserPersistencePort;
 import com.example.resilient_api.domain.spi.TechnologyPersistencePort;
 import com.example.resilient_api.domain.spi.TechnologyQueryPort;
 import com.example.resilient_api.domain.api.TechnologyServicePort;
 import com.example.resilient_api.domain.api.TechnologyValidationServicePort;
+import com.example.resilient_api.domain.usecase.TechnolgyEliminationUseCase;
 import com.example.resilient_api.domain.usecase.UserUseCase;
 import com.example.resilient_api.domain.usecase.TechnologyUseCase;
 import com.example.resilient_api.domain.usecase.TechnologyValidationUseCase;
@@ -20,6 +22,7 @@ import com.example.resilient_api.infrastructure.adapters.persistenceadapter.repo
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.transaction.reactive.TransactionalOperator;
 
 @Configuration
 @RequiredArgsConstructor
@@ -28,6 +31,7 @@ public class UseCasesConfig {
         private final UserEntityMapper userEntityMapper;
         private final TechnologyRepository technologyRepository;
         private final TechnologyEntityMapper technologyEntityMapper;
+        private final TransactionalOperator operator;
 
         @Bean
         public UserPersistencePort usersPersistencePort() {
@@ -41,7 +45,7 @@ public class UseCasesConfig {
 
         @Bean
         public TechnologyPersistencePort technologyPersistencePort() {
-                return new SaveTechnologyAdapter(technologyRepository, technologyEntityMapper);
+                return new SaveTechnologyAdapter(technologyRepository, technologyEntityMapper, operator);
         }
 
         @Bean
@@ -57,5 +61,9 @@ public class UseCasesConfig {
         @Bean
         public TechnologyValidationServicePort technologyValidationServicePort(TechnologyQueryPort technologyQueryPort) {
                 return new TechnologyValidationUseCase(technologyQueryPort);
+        }
+
+        @Bean TechnologyEliminationPort technologyEliminationPort(TechnologyPersistencePort technologyPersistencePort){
+                return new TechnolgyEliminationUseCase(technologyPersistencePort);
         }
 }

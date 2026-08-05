@@ -23,7 +23,9 @@ public enum TechnicalMessage {
     TECHNOLOGY_DESCRIPTION_MAX_LENGTH("400", "La descripcion de la tecnologia no puede superar 90 caracteres.", "description"),
     TECHNOLOGY_IDS_REQUIRED("400", "Debe enviar al menos un idTecnologies.", "idTecnologies"),
     ADAPTER_RESPONSE_NOT_FOUND("404-0", "invalid email, please verify", ""),
-    USER_ALREADY_EXISTS("400","El usuario ya está registrado." ,"" );
+    USER_ALREADY_EXISTS("400","El usuario ya está registrado." ,"" ),
+    TECHNOLGY_ELIMINATION("400", "No se puedieron eliminar las tecnologias", ""),
+    TECHNOLGY_ELIMINATION_IDS("400", "La cantidad de ids buscados no corresponden a los ids eliminados", "");
 
     private final String code;
     private final String message;
